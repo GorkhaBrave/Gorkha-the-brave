@@ -1,10 +1,35 @@
-<!-- ####### HEY, I AM THE SOURCE EDITOR! #########-->
-<p><strong> </strong></p>
-<ol style="list-style: none; font-size: 14px; line-height: 32px; font-weight: bold;">
-<li style="clear: both;"><img style="float: left;" src="https://html-online.com/img/01-interactive-connection.png" alt="interactive connection" width="45" />&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;&lt;title&gt;GORKHA THE BRAVE&lt;/title&gt;&lt;style&gt;body{background:#000;color:#fff;font-family:sans-serif;text-align:center;margin:0}header{background:#b30000;padding:20px}h1{font-size:32px;margin:0;color:#FFD700}.banner{background:#FFD700;color:#000;padding:12px;font-weight:bold}.card{background:#1a1a1a;margin:15px;padding:20px;border-radius:15px;border:2px solid #FFD700}button{background:#FFD700;border:0;padding:12px 20px;border-radius:10px;font-weight:bold;font-size:16px}input{padding:10px;border-radius:8px;border:0;width:80%;margin:5px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;header&gt;&lt;h1&gt;🇳🇵 GORKHA THE BRAVE&lt;/h1&gt;&lt;p&gt;Play Game Win Free Coin&lt;/p&gt;&lt;/header&gt;&lt;div class="banner"&gt;🎁 FIRST USER 100 COIN FREE - Auto Add&lt;/div&gt;&lt;div class="card"&gt;&lt;h2&gt;👤 Login / Signup&lt;/h2&gt;&lt;input placeholder="Username"&gt;&lt;br&gt;&lt;input placeholder="Password" type="password"&gt;&lt;br&gt;&lt;button onclick="alert('Welcome! 100 Coin Added!')"&gt;Login - Get 100 Coin Free&lt;/button&gt;&lt;p&gt;Coin Balance: &lt;b&gt;100&lt;/b&gt; 🪙&lt;/p&gt;&lt;/div&gt;&lt;div class="card"&gt;&lt;h2&gt;❓ Quiz Game&lt;/h2&gt;&lt;p&gt;Gorkha Quiz - Win Coin&lt;/p&gt;&lt;button onclick="alert('Quiz Started!')"&gt;Play Quiz&lt;/button&gt;&lt;/div&gt;&lt;div class="card"&gt;&lt;h2&gt;✈️ Aviator / Crash&lt;/h2&gt;&lt;p&gt;Fly High - Win Big&lt;/p&gt;&lt;button onclick="alert('Aviator Started!')"&gt;Play Aviator&lt;/button&gt;&lt;/div&gt;&lt;div class="card"&gt;&lt;h2&gt;🃏 3 Patti&lt;/h2&gt;&lt;p&gt;Nepali 3 Patti&lt;/p&gt;&lt;button onclick="alert('3 Patti Started!')"&gt;Play 3 Patti&lt;/button&gt;&lt;/div&gt;&lt;div class="card"&gt;&lt;h2&gt;🛡️ Super Admin&lt;/h2&gt;&lt;input placeholder="Admin ID - Nepal12167"&gt;&lt;br&gt;&lt;button onclick="alert('Admin Panel Open')"&gt;Admin Login&lt;/button&gt;&lt;/div&gt;&lt;p style="color:#888"&gt;Gorkha The Brave - Nepal 🇳🇵&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</li>
-<li style="clear: both;"><img style="float: left;" src="https://html-online.com/img/02-html-clean.png" alt="html cleaner" width="45" /></li>
-<li style="clear: both;"><img style="float: left;" src="https://html-online.com/img/03-docs-to-html.png" alt="Word to html" width="45" /></li>
-<li style="clear: both;"><img style="float: left;" src="https://html-online.com/img/04-replace.png" alt="replace text" width="45" /></li>
-<li style="clear: both;"><img style="float: left;" src="https://html-online.com/img/05-gibberish.png" alt="gibberish" width="45" /></li>
-<li style="clear: both;"><img style="float: left;" src="https://html-online.com/img/6-table-div-html.png" alt="html table div" width="45" /></li>
-</ol>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GORKHA THE BRAVE</title>
+<style>
+body{background:#111;color:#fff;font-family:Arial;text-align:center;padding:20px}
+h1{color:gold}button{background:gold;border:none;padding:12px 20px;margin:8px;border-radius:10px;font-weight:bold;font-size:16px}input{padding:12px;border-radius:10px;border:none;width:80%;margin:8px}.box{background:#222;padding:20px;border-radius:15px;margin:15px 0}
+</style>
+</head>
+<body>
+<h1>🎖️ GORKHA THE BRAVE 🎖️</h1>
+<p>Balance: <b id="bal">1000</b> Coins</p>
+
+<div class="box" id="loginBox">
+<h2>Login</h2>
+<input id="name" placeholder="Timro Naam Lekha"><br>
+<button onclick="login()">Login / Play</button>
+</div>
+
+<div class="box" id="gameBox" style="display:none">
+<h2 id="welcome">Namaste!</h2>
+<button onclick="quiz()">📚 Quiz - Win 100</button><br>
+<button onclick="aviator()">✈️ Aviator - Win Coins</button><br>
+<button onclick="patti()">🃏 3 Patti - Win Coins</button><br>
+<p id="msg"></p>
+</div>
+
+<script>
+let bal=1000;
+function login(){let n=document.getElementById('name').value;if(!n){alert('Naam lekha!');return}document.getElementById('loginBox').style.display='none';document.getElementById('gameBox').style.display='block';document.getElementById('welcome').innerText='Namaste '+n+' !';}
+function update(){document.getElementById('bal').innerText=bal}
+function quiz(){let a=prompt('Nepal ko Rajdhani k ho? a) Pokhara b) Kathmandu c) Chitwan');if(a=='b'){bal+=100;document.getElementById('msg').innerText='✅ Sahi! +100 Coins';}else{document.getElementById('msg').innerText='❌ Galat! Sahi answer: Kathmandu';}update()}
+function aviator(){let m=(Math.random()*5+1).toFixed(2);if(m>2){let w=Math.floor(m*50);bal+=w;document.getElement
