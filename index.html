@@ -1,35 +1,71 @@
 <!DOCTYPE html>
-<html>
+<html lang="ne">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GORKHA THE BRAVE</title>
+<title>Gorkha The Brave</title>
 <style>
-body{background:#111;color:#fff;font-family:Arial;text-align:center;padding:20px}
-h1{color:gold}button{background:gold;border:none;padding:12px 20px;margin:8px;border-radius:10px;font-weight:bold;font-size:16px}input{padding:12px;border-radius:10px;border:none;width:80%;margin:8px}.box{background:#222;padding:20px;border-radius:15px;margin:15px 0}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0f172a;color:white;text-align:center}
+.top{background:#1e293b;padding:12px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:bold;color:#facc15}
+.balance{background:#facc15;color:black;padding:6px 12px;border-radius:20px;font-weight:bold}
+.card{background:#1e293b;margin:15px;padding:20px;border-radius:15px}
+input{width:100%;padding:12px;border-radius:10px;border:none;margin:10px 0;font-size:16px;text-align:center}
+button{width:100%;padding:13px;border:none;border-radius:10px;background:#facc15;font-weight:bold;font-size:17px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.opt{background:#334155;padding:15px;border-radius:12px;cursor:pointer}
+.opt:active{background:#facc15;color:black}
+.hidden{display:none}
 </style>
 </head>
 <body>
-<h1>🎖️ GORKHA THE BRAVE 🎖️</h1>
-<p>Balance: <b id="bal">1000</b> Coins</p>
+<div class="top"><div class="logo">🦁 GORKHA THE BRAVE</div><div class="balance">🪙 <span id="coins">1000</span></div></div>
 
-<div class="box" id="loginBox">
-<h2>Login</h2>
-<input id="name" placeholder="Timro Naam Lekha"><br>
-<button onclick="login()">Login / Play</button>
+<div id="loginBox" class="card">
+<h2>Welcome 🙏</h2>
+<p>Naam lekhera khel suru garnus</p>
+<input id="nameInput" placeholder="Tapai ko Naam">
+<button onclick="doLogin()">Login / Play ▶️</button>
 </div>
 
-<div class="box" id="gameBox" style="display:none">
-<h2 id="welcome">Namaste!</h2>
-<button onclick="quiz()">📚 Quiz - Win 100</button><br>
-<button onclick="aviator()">✈️ Aviator - Win Coins</button><br>
-<button onclick="patti()">🃏 3 Patti - Win Coins</button><br>
-<p id="msg"></p>
+<div id="gameBox" class="card hidden">
+<h2 id="welcomeText">Namaste!</h2>
+<p>Tapai ko number chhanus 👇</p>
+<div class="grid">
+<div class="opt" onclick="play(1)">1️⃣<br>Number 1</div>
+<div class="opt" onclick="play(2)">2️⃣<br>Number 2</div>
+<div class="opt" onclick="play(3)">3️⃣<br>Number 3</div>
+<div class="opt" onclick="play(4)">4️⃣<br>Number 4</div>
+</div>
+<p id="result" style="margin-top:15px;font-weight:bold"></p>
+<button onclick="doLogout()" style="background:#ef4444;color:white;margin-top:10px">Logout</button>
 </div>
 
 <script>
-let bal=1000;
-function login(){let n=document.getElementById('name').value;if(!n){alert('Naam lekha!');return}document.getElementById('loginBox').style.display='none';document.getElementById('gameBox').style.display='block';document.getElementById('welcome').innerText='Namaste '+n+' !';}
-function update(){document.getElementById('bal').innerText=bal}
-function quiz(){let a=prompt('Nepal ko Rajdhani k ho? a) Pokhara b) Kathmandu c) Chitwan');if(a=='b'){bal+=100;document.getElementById('msg').innerText='✅ Sahi! +100 Coins';}else{document.getElementById('msg').innerText='❌ Galat! Sahi answer: Kathmandu';}update()}
-function aviator(){let m=(Math.random()*5+1).toFixed(2);if(m>2){let w=Math.floor(m*50);bal+=w;document.getElement
+let coins = 1000;
+function doLogin(){
+let n = document.getElementById('nameInput').value.trim();
+if(!n){ alert('Pahila Naam lekhnus'); return; }
+document.getElementById('loginBox').style.display='none';
+document.getElementById('gameBox').style.display='block';
+document.getElementById('welcomeText').innerText = 'Namaste, ' + n + ' 🙏';
+}
+function play(num){
+let win = Math.floor(Math.random()*4)+1;
+if(num===win){
+coins += 200;
+document.getElementById('result').innerText = '🎉 Jityo! Number '+win+' thiyo. +200 Coin';
+}else{
+coins -= 100;
+if(coins<0) coins=0;
+document.getElementById('result').innerText = '😢 Haryo! Number '+win+' thiyo. -100 Coin';
+}
+document.getElementById('coins').innerText = coins;
+}
+function doLogout(){
+document.getElementById('gameBox').style.display='none';
+document.getElementById('loginBox').style.display='block';
+}
+</script>
+</body>
+</html>
