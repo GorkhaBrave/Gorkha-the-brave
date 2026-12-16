@@ -2,37 +2,72 @@
 <html>
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GORKHA SUPER ADMIN</title>
+<title>GORKHA THE BRAVE</title>
 <style>
-body{margin:0;font-family:Arial;background:#111;color:#fff;text-align:center}
-.top{background:#000;padding:18px;font-size:24px;font-weight:900;color:#ffd700}
+body{margin:0;font-family:Arial;background:#0b3d2e;color:#fff;text-align:center}
+.top{background:#000;padding:16px;font-size:24px;font-weight:900;color:#ffd700}
 .card{background:#fff;color:#111;margin:12px;border-radius:16px;padding:16px;text-align:left}
 input,button{padding:13px;border-radius:10px;border:none;width:100%;margin:6px 0;font-size:16px}
-button{background:#ffd700;font-weight:900;cursor:pointer}button.red{background:#ff4444;color:#fff}button.green{background:#25D366;color:#fff}
-.user{border:2px solid #ddd;border-radius:12px;padding:10px;margin:8px 0}
+button{background:#ffd700;font-weight:900;cursor:pointer}
+button.green{background:#25D366;color:#fff}button.red{background:#ff4444;color:#fff}button.blue{background:#2196F3;color:#fff}
 .flex{display:flex;gap:6px}.flex button{flex:1}
-.stat{display:flex;gap:8px}.stat div{flex:1;background:#111;color:#ffd700;border-radius:12px;padding:14px;text-align:center}
+.patti{font-size:32px} .pattiBox{border:2px solid #111;border-radius:12px;padding:12px;margin:8px 0;background:#fff3b0}
+.hidden{display:none}
 </style>
 </head>
 <body>
-<div class="top">GORKHA SUPER ADMIN</div>
-<div class="card" id="loginBox"><h2>Admin Login</h2><input id="adminPass" type="password" placeholder="Password"><button onclick="adminLogin()">LOGIN</button><p>Owner: GORKHA123<br>Admin2: GORKHA2<br>Admin3: GORKHA3<br>Admin4: GORKHA4<br>Admin5: GORKHA5</p></div>
-<div id="adminArea" style="display:none">
-<div class="card"><h2>Dashboard - <span id="whoIs"></span></h2><div class="stat"><div>Users<br><b id="totalUsers">0</b></div><div>Coins<br><b id="totalCoins">0</b></div><div>Referrals<br><b id="totalRefs">0</b></div></div><button onclick="loadData()">REFRESH</button></div>
-<div class="card"><h2>📱 Super Admin WhatsApp Number</h2><p>Current: <b id="currentWhatsapp">+9779745412292</b></p><input id="newWhatsapp" value="9779745412292" placeholder="9779745412292"><button class="green" onclick="changeWhatsapp()">SAVE NEW NUMBER</button><p style="font-size:13px">Pachi number change garnu paryo bhane yaha bata change gara. Code chhuna pardaina.</p></div>
-<div class="card"><h2>All Users</h2><input id="searchUser" placeholder="Search Name or ID" oninput="loadData()"><div id="userList">Loading...</div></div>
+<div class="top">🦁 GORKHA THE BRAVE</div>
+
+<!-- LOGIN -->
+<div id="loginPage" class="card">
+<h2>Login / Register</h2>
+<input id="userName" placeholder="Timro Naam">
+<input id="userPhone" placeholder="Phone Number">
+<button class="green" onclick="loginUser()">GAME KHELNE - LOGIN</button>
+<hr>
+<h3>Super Admin?</h3>
+<input id="adminPass" placeholder="Super Admin Password">
+<button class="blue" onclick="adminLogin()">SUPER ADMIN LOGIN</button>
+<p>Game: Naam + Phone halne | Admin: GORKHA123</p>
 </div>
+
+<!-- GAME -->
+<div id="gamePage" class="hidden">
+<div class="card"><h2>Namaste <span id="myName"></span> 🙏</h2><p>ID: <b id="myId"></b> | Coins: <b id="myCoins">1000</b></p><button onclick="logout()">Logout</button></div>
+<div class="card"><h2>🃏 3 PATTI - Table 1</h2><p>Pot: <b id="pot">0</b></p><div id="myCards" class="patti">Patti aayeko chaina - JOIN gara</div><div class="flex"><button onclick="joinGame()">JOIN TABLE</button><button onclick="dealCards()">PATTI BANNE</button></div><div class="flex"><button onclick="bet(100)">BET 100</button><button onclick="bet(500)">BET 500</button><button onclick="fold()">FOLD</button></div><h3>Table ma kohi kohi:</h3><div id="tablePlayers">Kohi chaina</div></div>
+<div class="card"><h2>🎲 LUDO - Coming Soon</h2><p>Ludo chaadai aaudai cha!</p><button onclick="alert('Ludo chaadai aaucha Binu!')">LUDO KHELNE</button></div>
+<div class="card"><h2>💰 Coin Kinnu?</h2><p>WhatsApp: <b>+9779745412292</b></p><button class="green" onclick="window.open('https://wa.me/9779745412292?text=Coin kinnu paryo')">WhatsApp Ma Coin Kinne</button></div>
+</div>
+
+<!-- SUPER ADMIN -->
+<div id="adminPage" class="hidden">
+<div class="card"><h2>👑 SUPER ADMIN - BINU</h2><button onclick="logout()">Logout</button></div>
+<div class="card" style="border:4px solid red"><h2>👀 LIVE ROOM - SABAI KO PATTI</h2><p style="color:red;font-weight:900">Yaha sabai ko patti dekhincha! Game ma lukeko huncha!</p><button class="red" onclick="showLiveRooms()">🔄 REFRESH</button><div id="liveRooms">Loading...</div></div>
+<div class="card"><h2>All Users</h2><div id="userList">Loading...</div><button onclick="loadUsers()">REFRESH USERS</button></div>
+</div>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getDatabase, ref, get, update, remove, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-const cfg={apiKey:"AIzaSyAWBVJ0PBQzi7qKnlp6Ra8Ad7WmQgM6s9k",authDomain:"gorkha-game.firebaseapp.com",databaseURL:"https://gorkha-game-default-rtdb.firebaseio.com",projectId:"gorkha-game",storageBucket:"gorkha-game.firebasestorage.app",messagingSenderId:"22644141358",appId:"1:22644141358:web:7662c57f1a13fb09ef1ebf",measurementId:"G-4V7DEQ02YY"};
-const app=initializeApp(cfg); const db=getDatabase(app); let isOwner=false;
-window.adminLogin=()=>{ let p=document.getElementById('adminPass').value.trim(); let map={"GORKHA123":"OWNER - BINU","GORKHA2":"ADMIN 2","GORKHA3":"ADMIN 3","GORKHA4":"ADMIN 4","GORKHA5":"ADMIN 5"}; if(map[p]){ isOwner=(p==="GORKHA123"); document.getElementById('loginBox').style.display='none'; document.getElementById('adminArea').style.display='block'; document.getElementById('whoIs').innerText=map[p]; loadData(); loadWhatsapp(); } else alert('Wrong Password!'); };
-window.loadData=async()=>{ const snap=await get(ref(db,'users')); const users=snap.val()||{}; let search=(document.getElementById('searchUser').value||"").toLowerCase(); let tc=0, tr=0, html=""; Object.entries(users).forEach(([id,u])=>{ tc+=u.coins||0; tr+=u.referrals||0; if(search && !((u.name||"").toLowerCase().includes(search)||id.toLowerCase().includes(search))) return; html+=`<div class="user"><b>${u.name||"No Name"}</b> | ${id}<br>Coins: <b>${u.coins||0}</b> | Ref: ${u.referrals||0}<div class="flex"><button onclick="addCoins('${id}',100)">+100</button><button onclick="addCoins('${id}',1000)">+1000</button><button onclick="addCoins('${id}',-500)">-500</button></div>${isOwner?`<button class="red" onclick="deleteUser('${id}')">BAN - OWNER ONLY</button>`:``}</div>`; }); document.getElementById('userList').innerHTML=html||"No Users"; document.getElementById('totalUsers').innerText=Object.keys(users).length; document.getElementById('totalCoins').innerText=tc; document.getElementById('totalRefs').innerText=tr; };
-window.addCoins=async(id,amt)=>{ const s=await get(ref(db,'users/'+id)); let c=(s.val().coins||0)+amt; if(c<0)c=0; await update(ref(db,'users/'+id),{coins:c}); loadData(); };
-window.deleteUser=async(id)=>{ if(!isOwner) return alert('Only Owner!'); if(!confirm('Ban '+id+'?'))return; await remove(ref(db,'users/'+id)); loadData(); };
-function loadWhatsapp(){ onValue(ref(db,'settings/whatsapp'),(snap)=>{ let n=snap.val()||"9779745412292"; document.getElementById('currentWhatsapp').innerText="+"+n; document.getElementById('newWhatsapp').value=n; }); }
-window.changeWhatsapp=async()=>{ let n=document.getElementById('newWhatsapp').value.trim().replaceAll('+','').replaceAll(' ',''); if(!n) return alert('Enter Number'); await set(ref(db,'settings/whatsapp'),n); alert('Saved! New Number: +'+n); };
+import { getDatabase, ref, get, set, update, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+const cfg={apiKey:"AIzaSyAWBVJ0PBQzi7qKnlp6Ra8Ad7WmQgM6s9k",authDomain:"gorkha-game.firebaseapp.com",databaseURL:"https://gorkha-game-default-rtdb.firebaseio.com",projectId:"gorkha-game",storageBucket:"gorkha-game.firebasestorage.app",messagingSenderId:"22644141358",appId:"1:22644141358:web:7662c57f1a13fb09ef1ebf"};
+const app=initializeApp(cfg); const db=getDatabase(app);
+let myId=localStorage.getItem('gorkha_id')||""; let myName=localStorage.getItem('gorkha_name')||""; let myCoins=1000;
+const suits=["♠","♥","♦","♣"]; const vals=["A","K","Q","J","10","9","8","7","6","5","4","3","2"];
+function randomCards(){let c=[]; for(let i=0;i<3;i++){c.push(vals[Math.floor(Math.random()*vals.length)]+suits[Math.floor(Math.random()*suits.length)])} return c.join(" ")}
+window.loginUser=async()=>{let n=document.getElementById('userName').value.trim(); let ph=document.getElementById('userPhone').value.trim(); if(!n||!ph) return alert("Naam + Phone halnu!"); myId="GORKHA-"+ph.slice(-4)+"-"+Math.floor(Math.random()*99); myName=n; localStorage.setItem('gorkha_id',myId); localStorage.setItem('gorkha_name',myName); await set(ref(db,'users/'+myId),{name:n,phone:ph,coins:1000,referrals:0}); showGame();};
+function showGame(){document.getElementById('loginPage').classList.add('hidden'); document.getElementById('adminPage').classList.add('hidden'); document.getElementById('gamePage').classList.remove('hidden'); document.getElementById('myName').innerText=myName; document.getElementById('myId').innerText=myId; loadTable(); }
+window.adminLogin=()=>{let p=document.getElementById('adminPass').value.trim().toUpperCase(); if(p==="GORKHA123"||p==="12345"){document.getElementById('loginPage').classList.add('hidden'); document.getElementById('gamePage').classList.add('hidden'); document.getElementById('adminPage').classList.remove('hidden'); showLiveRooms(); loadUsers();} else alert("Wrong Password! GORKHA123 halnu!")};
+window.logout=()=>{localStorage.clear(); location.reload();};
+window.joinGame=async()=>{if(!myId) return alert("Pahila Login gara!"); await set(ref(db,'rooms/table1/players/'+myId),{name:myName,coins:1000,bet:0,cards:""}); alert("Table ma join bhayau!"); loadTable();};
+window.dealCards=async()=>{let cards=randomCards(); document.getElementById('myCards').innerText="Timro Patti: "+cards; await update(ref(db,'rooms/table1/players/'+myId),{cards:cards}); loadTable();};
+window.bet=async(amt)=>{await update(ref(db,'rooms/table1/players/'+myId),{bet:amt}); const s=await get(ref(db,'rooms/table1')); let pot=(s.val()?.pot||0)+amt; await update(ref(db,'rooms/table1'),{pot:pot}); loadTable();};
+window.fold=async()=>{await update(ref(db,'rooms/table1/players/'+myId),{cards:"FOLD",bet:0}); loadTable();};
+async function loadTable(){const snap=await get(ref(db,'rooms/table1')); const d=snap.val()||{}; document.getElementById('pot').innerText=d.pot||0; let h=""; Object.entries(d.players||{}).forEach(([id,p])=>{h+=`<div>${p.name} - Bet: ${p.bet||0} ${id===myId?"(Timi)":""}</div>`}); document.getElementById('tablePlayers').innerHTML=h||"Kohi chaina"; }
+window.showLiveRooms=async()=>{const snap=await get(ref(db,'rooms')); const rooms=snap.val()||{}; let h=""; Object.entries(rooms).forEach(([room,data])=>{h+=`<h3 style="background:#111;color:#ffd700;padding:10px;border-radius:10px">Table: ${room} | POT: ${data.pot||0}</h3>`; Object.entries(data.players||{}).forEach(([id,p])=>{h+=`<div class="pattiBox"><b>${p.name}</b> | ID: ${id}<br><span style="font-size:22px;font-weight:900;color:red">🃏 ${p.cards||"Patti aayeko chaina"}</span><br>Bet: ${p.bet||0} | Coins: ${p.coins||0}</div>`})}); document.getElementById('liveRooms').innerHTML=h||"Kohi khelirako chaina";};
+window.loadUsers=async()=>{const snap=await get(ref(db,'users')); const users=snap.val()||{}; let h=""; Object.entries(users).forEach(([id,u])=>{h+=`<div style="border:1px solid #ddd;padding:10px;margin:6px;border-radius:10px"><b>${u.name}</b> | ${id} | Coins: ${u.coins||0}<br><button onclick="addCoins('${id}',1000)">+1000 Coins Dine</button></div>`}); document.getElementById('userList').innerHTML=h||"No Users";};
+window.addCoins=async(id,amt)=>{const s=await get(ref(db,'users/'+id)); let c=(s.val().coins||0)+amt; await update(ref(db,'users/'+id),{coins:c}); loadUsers(); alert("Diyo!");};
+setInterval(()=>{if(!document.getElementById('adminPage').classList.contains('hidden')) showLiveRooms(); if(!document.getElementById('gamePage').classList.contains('hidden')) loadTable();},3000);
+if(myId&&myName) showGame();
 </script>
 </body>
 </html>
