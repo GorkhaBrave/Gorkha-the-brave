@@ -1,124 +1,49 @@
 <!DOCTYPE html>
-<html>
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GORKHA THE BRAVE</title>
-<style>
-body{margin:0;font-family:Arial;background:#0b3d2e;color:#fff;text-align:center}
-.top{background:#000;padding:14px;font-size:22px;font-weight:900;color:#ffd700}
-.card{background:#fff;color:#111;margin:10px;border-radius:14px;padding:14px;text-align:left}
-input,button{padding:12px;border-radius:9px;border:none;width:100%;margin:5px 0;font-size:15px}
-button{background:#ffd700;font-weight:900}
-.green{background:#25D366;color:#fff}.blue{background:#2196F3;color:#fff}.red{background:#ff4444;color:#fff}
-.flex{display:flex;gap:6px}.flex button{flex:1}
-.hidden{display:none}
-.coinBox{display:flex;gap:8px}
-.coinBox div{flex:1;padding:10px;border-radius:10px;text-align:center;font-weight:900}
-.freeCoin{background:#22aa22;color:#fff}
-.goldCoin{background:#e6b800}
-#board{display:grid;grid-template-columns:repeat(15,1fr);gap:1px;background:#333;padding:2px;max-width:480px;margin:10px auto;aspect-ratio:1}
-.c{background:#fff;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900}
-.r{background:#ff4444}.g{background:#22cc22}.y{background:#ffd700}.b{background:#3399ff}.cen{background:#ffd700}
-.safe{background:#ddd!important}
-</style>
-</head>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GORKHA THE BRAVE</title>
+<style>body{margin:0;font-family:Arial;background:#0b3d2e;color:#fff;text-align:center}.top{background:#000;padding:14px;font-size:22px;font-weight:900;color:#ffd700}.card{background:#fff;color:#111;margin:10px;border-radius:14px;padding:14px;text-align:left}input,button{padding:14px;border-radius:10px;border:none;width:100%;margin:5px 0;font-size:16px;font-weight:900}button{background:#ffd700}.green{background:#25D366;color:#fff}.blue{background:#2196F3;color:#fff}.red{background:#ff4444;color:#fff}.flex{display:flex;gap:6px}.flex button{flex:1}.hidden{display:none}.coinBox{display:flex;gap:8px}.coinBox div{flex:1;padding:10px;border-radius:10px;text-align:center;font-weight:900}.freeCoin{background:#22aa22;color:#fff}.goldCoin{background:#e6b800}.pattiBox{background:#0b6e4f;color:#fff;padding:14px;border-radius:12px;text-align:center}.playerCard{background:#fff;color:#111;padding:10px;margin:6px;border-radius:10px;border:3px solid #ffd700}.winnerCard{border:5px solid #22aa22;background:#d4ffcc!important}#board{display:grid;grid-template-columns:repeat(15,1fr);gap:1px;background:#000;padding:3px;max-width:480px;margin:10px auto;aspect-ratio:1;border:4px solid #000;border-radius:12px;overflow:hidden}.c{background:#fff;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900}.r{background:#ff4444!important}.g{background:#22cc22!important}.y{background:#ffd700!important}.b{background:#3399ff!important}.cen{background:#fff!important}.homeInner{background:#fff!important;border:2px solid #000;border-radius:50%!important}</style></head>
 <body>
 <div class="top">🦁 GORKHA THE BRAVE</div>
-<div id="loginPage" class="card">
-<h2>Login - Username Matra</h2>
-<input id="userName" placeholder="Username halnu">
-<button class="green" onclick="loginUser()">GAME KHELNE</button>
-<hr><h3>Admin Login - 5 Admin</h3>
-<input id="adminName" placeholder="Admin Username">
-<input id="adminPass" placeholder="Admin Password">
-<button class="blue" onclick="adminLogin()">ADMIN LOGIN</button>
-<p>BINU / GORKHA123 | ADMIN2 / ADMIN2 | ADMIN3 / ADMIN3 | ADMIN4 / ADMIN4 | ADMIN5 / ADMIN5</p>
-</div>
+<div id="loginPage" class="card"><h2>Login - Username Matra</h2><input id="userName" placeholder="Username halnu"><button class="green" onclick="loginUser()">GAME KHELNE</button><hr><h3>Admin - 5 Jana</h3><input id="adminName" placeholder="BINU / ADMIN2 / ADMIN3 / ADMIN4 / ADMIN5"><input id="adminPass" placeholder="Password"><button class="blue" onclick="adminLogin()">ADMIN LOGIN</button><p>BINU/GORKHA123 | ADMIN2/ADMIN2 | ADMIN3/ADMIN3 | ADMIN4/ADMIN4 | ADMIN5/ADMIN5</p></div>
 <div id="gamePage" class="hidden">
-<div class="card">
-<h2>Namaste <span id="myName"></span> 🙏</h2>
-<p>ID: <b id="myId"></b></p>
-<div class="coinBox">
-<div class="freeCoin">🟢 FREE COIN<br><span id="freeCoins">1000</span></div>
-<div class="goldCoin">🟡 KINEKO COIN<br><span id="goldCoins">0</span></div>
+<div class="card"><h2>Namaste <span id="myName"></span> 🙏</h2><div class="coinBox"><div class="freeCoin">🟢 FREE COIN<br><span id="freeCoins">1000</span></div><div class="goldCoin">🟡 KINEKO COIN<br><span id="goldCoins">0</span></div></div><button onclick="logout()">Logout</button></div>
+<div class="card"><h2>🃏 3 PATTI - SABAI KO PATTI</h2><div class="pattiBox"><div>POT: <b id="pot">0</b></div><div>Timro Patti: <b id="myCards" style="font-size:28px">🂠 🂠 🂠</b></div><div id="winnerText" style="font-size:20px;font-weight:900;color:#ffd700"></div></div><div id="tablePlayers"></div><div class="flex"><button class="green" onclick="dealCards()">PATTI BANNE</button><button onclick="bet(100)">BET 100</button></div><div class="flex"><button onclick="bet(500)">BET 500</button><button class="red" onclick="fold()">FOLD</button></div><button class="blue" onclick="checkWinner()">🏆 WINNER KO HO?</button></div>
+<div class="card"><h2>🎲 LUDO KING - 4 JANA</h2><p>Colour: <b id="myColor">🟡</b> | Palo: <b id="turnName">-</b> | <span id="gotiInfo"></span></p><p>Dice: <b id="dice" style="font-size:44px">🎲</b></p><div id="ludoPlayers"></div><div id="board"></div><button class="green" style="font-size:20px" onclick="rollDice()">🎲 DICE GHUMAUNE</button><p id="ludoMsg"></p><button onclick="resetLudo()">LUDO FERI SURU</button></div>
+<div class="card"><h2>💰 Coin Kinnu?</h2><button class="green" onclick="window.open('https://wa.me/9779745412292?text=Yellow Coin kinnu paryo')">WhatsApp Ma Yellow Coin Kinne</button></div>
 </div>
-<button onclick="logout()">Logout</button>
-</div>
-<div class="card">
-<h2>🃏 3 PATTI</h2>
-<p>Pot: <b id="pot">0</b></p>
-<div id="myCards" style="font-size:26px">JOIN gara</div>
-<div class="flex"><button onclick="joinGame()">JOIN TABLE</button><button onclick="dealCards()">PATTI BANNE</button></div>
-<div class="flex"><button onclick="bet(100)">BET 100</button><button onclick="bet(500)">BET 500</button><button onclick="fold()">FOLD</button></div>
-<div id="tablePlayers">Kohi chaina</div>
-</div>
-<div class="card">
-<h2>🎲 REAL LUDO - 4 JANA - SAME LUDO JASTO</h2>
-<p>Timro Colour: <b id="myColor">-</b> | Palo: <b id="turnName">-</b></p>
-<p>Dice: <b id="dice" style="font-size:32px">🎲</b></p>
-<div id="ludoPlayers"></div>
-<div id="board"></div>
-<div class="flex"><button class="green" onclick="joinLudo()">LUDO JOIN - 4 JANA</button><button onclick="rollDice()">🎲 DICE GHUMAUNE</button></div>
-<p id="ludoMsg">4 jana join gara - 6 aayo bhane goti niska - Khaidiye pachi feri suru bata!</p>
-<button onclick="resetLudo()">LUDO FERI SURU</button>
-</div>
-<div class="card">
-<h2>💰 Coin Kinnu?</h2>
-<button class="green" onclick="window.open('https://wa.me/9779745412292?text=Yellow Coin kinnu paryo')">WhatsApp Ma Yellow Coin Kinne</button>
-</div>
-</div>
-<div id="adminPage" class="hidden">
-<div class="card"><h2>👑 ADMIN PANEL - <span id="adminWho"></span></h2><button onclick="logout()">Logout</button></div>
-<div class="card" style="border:4px solid red"><h2>👀 LIVE 3 PATTI ROOM</h2><button class="red" onclick="showLiveRooms()">REFRESH</button><div id="liveRooms"></div></div>
-<div class="card" style="border:4px solid blue"><h2>👀 LIVE LUDO ROOM</h2><button class="blue" onclick="showLiveLudo()">REFRESH LUDO</button><div id="liveLudo"></div></div>
-<div class="card"><h2>All Users - Coin Dine / Kataune</h2><div id="userList"></div><button onclick="loadUsers()">REFRESH USERS</button></div>
-</div>
+<div id="adminPage" class="hidden"><div class="card"><h2>👑 ADMIN - <span id="adminWho"></span></h2><button onclick="logout()">Logout</button></div><div class="card" style="border:4px solid red"><h2>👀 LIVE 3 PATTI</h2><button class="red" onclick="showLiveRooms()">REFRESH</button><div id="liveRooms"></div></div><div class="card" style="border:4px solid blue"><h2>👀 LIVE LUDO</h2><button class="blue" onclick="showLiveLudo()">REFRESH LUDO</button><div id="liveLudo"></div></div><div class="card"><h2>All Users</h2><div id="userList"></div><button onclick="loadUsers()">REFRESH</button></div></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getDatabase,ref,get,set,update,onValue} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 const cfg={apiKey:"AIzaSyAWBVJ0PBQzi7qKnlp6Ra8Ad7WmQgM6s9k",authDomain:"gorkha-game.firebaseapp.com",databaseURL:"https://gorkha-game-default-rtdb.firebaseio.com",projectId:"gorkha-game",storageBucket:"gorkha-game.firebasestorage.app",messagingSenderId:"22644141358",appId:"1:22644141358:web:7662c57f1a13fb09ef1ebf"};
-const app=initializeApp(cfg); const db=getDatabase(app);
+const app=initializeApp(cfg);const db=getDatabase(app);
 const ADMINS={"BINU":"GORKHA123","ADMIN2":"ADMIN2","ADMIN3":"ADMIN3","ADMIN4":"ADMIN4","ADMIN5":"ADMIN5"};
-let myId=localStorage.getItem('gorkha_id')||"", myName=localStorage.getItem('gorkha_name')||"", freeCoins=1000, goldCoins=0, myColor="", ludoData={}, adminName="";
-const colors=["🟡","🔴","🟢","🔵"];
-const suits=["♠","♥","♦","♣"], vals=["A","K","Q","J","10","9","8","7","6","5","4","3","2"];
-function rc(){let c=[]; for(let i=0;i<3;i++) c.push(vals[Math.floor(Math.random()*vals.length)]+suits[Math.floor(Math.random()*suits.length)]); return c.join(" ")}
-async function saveCoins(){ if(!myId) return; await update(ref(db,'users/'+myId),{freeCoins:freeCoins,goldCoins:goldCoins}); }
-window.loginUser=async()=>{
-let n=document.getElementById('userName').value.trim(); if(!n) return alert("Username halnu!");
-myId="GORKHA-"+n.toUpperCase(); myName=n;
-localStorage.setItem('gorkha_id',myId); localStorage.setItem('gorkha_name',myName);
-const s=await get(ref(db,'users/'+myId));
-if(s.exists()){ freeCoins=s.val().freeCoins??1000; goldCoins=s.val().goldCoins??0; }
-else{ freeCoins=1000; goldCoins=0; await set(ref(db,'users/'+myId),{name:n,freeCoins:1000,goldCoins:0}); }
-showGame();
-};
-function showGame(){ document.getElementById('loginPage').classList.add('hidden'); document.getElementById('adminPage').classList.add('hidden'); document.getElementById('gamePage').classList.remove('hidden'); document.getElementById('myName').innerText=myName; document.getElementById('myId').innerText=myId; document.getElementById('freeCoins').innerText=freeCoins; document.getElementById('goldCoins').innerText=goldCoins; loadTable(); listenLudo(); drawBoard(); }
-window.adminLogin=()=>{
-let an=document.getElementById('adminName').value.trim().toUpperCase(); let p=document.getElementById('adminPass').value.trim().toUpperCase();
-if(ADMINS[an] && ADMINS[an]===p){ adminName=an; document.getElementById('loginPage').classList.add('hidden'); document.getElementById('gamePage').classList.add('hidden'); document.getElementById('adminPage').classList.remove('hidden'); document.getElementById('adminWho').innerText=an; showLiveRooms(); showLiveLudo(); loadUsers(); } else alert("Wrong Admin Username / Password!");
-};
-window.logout=()=>{ localStorage.clear(); location.reload(); };
-window.joinGame=async()=>{ await set(ref(db,'rooms/table1/players/'+myId),{name:myName,bet:0,cards:""}); loadTable(); };
-window.dealCards=async()=>{ let c=rc(); document.getElementById('myCards').innerText="Timro Patti: "+c; await update(ref(db,'rooms/table1/players/'+myId),{cards:c}); loadTable(); };
-window.bet=async(a)=>{ if(freeCoins<a) return alert("Free Coin pugena!"); freeCoins-=a; document.getElementById('freeCoins').innerText=freeCoins; await saveCoins(); await update(ref(db,'rooms/table1/players/'+myId),{bet:a}); const s=await get(ref(db,'rooms/table1')); let pot=(s.val()?.pot||0)+a; await update(ref(db,'rooms/table1'),{pot:pot}); loadTable(); };
-window.fold=async()=>{ await update(ref(db,'rooms/table1/players/'+myId),{cards:"FOLD",bet:0}); loadTable(); };
-async function loadTable(){ const s=await get(ref(db,'rooms/table1')); const d=s.val()||{}; document.getElementById('pot').innerText=d.pot||0; let h=""; Object.entries(d.players||{}).forEach(([id,p])=>{ h+="<div>"+p.name+" - Bet: "+(p.bet||0)+"</div>"; }); document.getElementById('tablePlayers').innerHTML=h||"Kohi chaina"; }
-window.showLiveRooms=async()=>{ const s=await get(ref(db,'rooms/table1')); const d=s.val()||{}; let h="<h3>Table1 | POT: "+(d.pot||0)+"</h3>"; Object.entries(d.players||{}).forEach(([id,p])=>{ h+="<div style='border:2px solid #111;padding:10px;margin:8px;background:#fff3b0'><b>"+p.name+"</b> | "+id+"<br><span style='font-size:22px;font-weight:900;color:red'>🃏 "+(p.cards||"Patti chaina")+"</span><br>Bet: "+(p.bet||0)+" <button onclick=\"adminWin('"+id+"')\">WINNER - Pot Dine</button></div>"; }); document.getElementById('liveRooms').innerHTML=h; };
-window.adminWin=async(id)=>{ const s=await get(ref(db,'rooms/table1')); let pot=s.val()?.pot||0; const u=await get(ref(db,'users/'+id)); let cur=u.val()?.freeCoins||0; await update(ref(db,'users/'+id),{freeCoins:cur+pot}); await update(ref(db,'rooms/table1'),{pot:0}); alert("Winner lai "+pot+" Free Coin gayo! Firebase ma save bhayo!"); showLiveRooms(); loadUsers(); };
-window.showLiveLudo=async()=>{ const s=await get(ref(db,'rooms/ludo1')); const d=s.val()||{}; let h="<h3>LUDO - Palo: "+(d.players?.[d.turn]?.name||"-")+"</h3>"; Object.entries(d.players||{}).forEach(([id,p])=>{ h+="<div>"+p.color+" "+p.name+" - Pos: "+p.pos+"</div>"; }); document.getElementById('liveLudo').innerHTML=h||"Kohi chaina"; };
-window.loadUsers=async()=>{ const s=await get(ref(db,'users')); const u=s.val()||{}; let h=""; Object.entries(u).forEach(([id,x])=>{ h+="<div style='border:1px solid #ddd;padding:10px;margin:6px'><b>"+x.name+"</b> | "+id+"<br>🟢 Free: "+(x.freeCoins??0)+" | 🟡 Kineko: "+(x.goldCoins??0)+"<br><button onclick=\"addCoins('"+id+"',1000)\">+1000 Yellow</button> <button onclick=\"addCoins('"+id+"',-500)\">-500 Yellow</button> <button onclick=\"addFree('"+id+"',1000)\">+1000 Free</button></div>"; }); document.getElementById('userList').innerHTML=h||"No Users"; };
-window.addCoins=async(id,a)=>{ const s=await get(ref(db,'users/'+id)); let c=Math.max(0,(s.val().goldCoins||0)+a); await update(ref(db,'users/'+id),{goldCoins:c}); loadUsers(); };
-window.addFree=async(id,a)=>{ const s=await get(ref(db,'users/'+id)); let c=Math.max(0,(s.val().freeCoins||0)+a); await update(ref(db,'users/'+id),{freeCoins:c}); loadUsers(); };
-const path=[]; for(let i=0;i<6;i++) path.push([6,i]); for(let i=0;i<6;i++) path.push([5-i,6]); path.push([0,7]); path.push([0,8]); for(let i=0;i<6;i++) path.push([i,9]); for(let i=0;i<6;i++) path.push([6,10+i]); path.push([7,14]); path.push([8,14]); for(let i=0;i<6;i++) path.push([9,14-i]); for(let i=0;i<6;i++) path.push([10+i,8]); path.push([14,7]); path.push([14,6]); for(let i=0;i<6;i++) path.push([14-i,5]); for(let i=0;i<6;i++) path.push([8,4-i]); path.push([7,0]); path.push([6,0]);
+let myId=localStorage.getItem('gorkha_id')||"",myName=localStorage.getItem('gorkha_name')||"",freeCoins=1000,goldCoins=0,myColor="🟡",ludoData={};
+const colors=["🟡","🔴","🟢","🔵"],suits=["♠","♥","♦","♣"],vals=["A","K","Q","J","10","9","8","7","6","5","4","3","2"],valMap={"A":14,"K":13,"Q":12,"J":11,"10":10,"9":9,"8":8,"7":7,"6":6,"5":5,"4":4,"3":3,"2":2};
+function rc(){let c=[];for(let i=0;i<3;i++)c.push(vals[Math.floor(Math.random()*vals.length)]+suits[Math.floor(Math.random()*suits.length)]);return c.join(" ")}
+function scorePatti(s){if(!s||s==="FOLD")return -1;let p=s.split(" ");let vs=p.map(x=>valMap[x.slice(0,-1)]||0);let su=p.map(x=>x.slice(-1));vs.sort((a,b)=>b-a);if(vs[0]===vs[1]&&vs[1]===vs[2])return 600+vs[0];let col=su[0]===su[1]&&su[1]===su[2];let so=[...vs].sort((a,b)=>a-b);let seq=(so[2]-so[1]===1&&so[1]-so[0]===1)||(so[0]===2&&so[1]===3&&so[2]===14);if(seq&&col)return 500+vs[0];if(seq)return 400+vs[0];if(col)return 300+vs[0];if(vs[0]===vs[1]||vs[1]===vs[2]){let pr=vs[0]===vs[1]?vs[0]:vs[1];let k=vs[0]===vs[1]?vs[2]:vs[0];return 200+pr*10+k}return vs[0]*10+vs[1]}
+function namePatti(s){if(s>=600)return "TRAIL!";if(s>=500)return "PURE SEQUENCE!";if(s>=400)return "SEQUENCE!";if(s>=300)return "COLOR!";if(s>=200)return "PAIR!";return "HIGH CARD"}
+async function saveCoins(){if(myId)await update(ref(db,'users/'+myId),{freeCoins,goldCoins})}
+window.loginUser=async()=>{let n=document.getElementById('userName').value.trim();if(!n)return alert("Username halnu!");myId="GORKHA-"+n.toUpperCase();myName=n;localStorage.setItem('gorkha_id',myId);localStorage.setItem('gorkha_name',myName);const s=await get(ref(db,'users/'+myId));if(s.exists()){freeCoins=s.val().freeCoins??1000;goldCoins=s.val().goldCoins??0}else await set(ref(db,'users/'+myId),{name:n,freeCoins:1000,goldCoins:0});showGame();await set(ref(db,'rooms/table1/players/'+myId),{name:myName,bet:0,cards:""});const ls=await get(ref(db,'rooms/ludo1/players'));let pl=ls.val()||{};if(!pl[myId]){let idx=Object.keys(pl).length%4;await set(ref(db,'rooms/ludo1/players/'+myId),{name:myName,color:colors[idx],pos:-1,start:[0,13,26,39][idx]});if(Object.keys(pl).length===0)await update(ref(db,'rooms/ludo1'),{turn:myId})}};
+function showGame(){document.getElementById('loginPage').classList.add('hidden');document.getElementById('adminPage').classList.add('hidden');document.getElementById('gamePage').classList.remove('hidden');document.getElementById('myName').innerText=myName;document.getElementById('freeCoins').innerText=freeCoins;document.getElementById('goldCoins').innerText=goldCoins;listenLudo();listenTable();drawBoard()}
+function listenTable(){onValue(ref(db,'rooms/table1'),(s)=>{const d=s.val()||{};document.getElementById('pot').innerText=d.pot||0;let h="";Object.entries(d.players||{}).forEach(([id,p])=>{h+="<div class='playerCard "+(d.winner===id?"winnerCard":"")+"'><b>"+p.name+"</b> "+(d.winner===id?"👑 WINNER":"")+"<br>🃏 <b style='font-size:20px'>"+(p.cards||"Chaina")+"</b><br>Bet: "+(p.bet||0)+" | "+(p.cards&&p.cards!=="FOLD"?namePatti(scorePatti(p.cards)):"")+"</div>"});document.getElementById('tablePlayers').innerHTML=h||"Kohi chaina";document.getElementById('winnerText').innerText=d.winner?"🏆 WINNER: "+(d.players[d.winner]?.name||""):""})}
+window.adminLogin=()=>{let an=document.getElementById('adminName').value.trim().toUpperCase();let p=document.getElementById('adminPass').value.trim().toUpperCase();if(ADMINS[an]&&ADMINS[an]===p){document.getElementById('loginPage').classList.add('hidden');document.getElementById('gamePage').classList.add('hidden');document.getElementById('adminPage').classList.remove('hidden');document.getElementById('adminWho').innerText=an;showLiveRooms();showLiveLudo();loadUsers()}else alert("Wrong Admin!")};
+window.logout=()=>{localStorage.clear();location.reload()};
+window.dealCards=async()=>{let c=rc();document.getElementById('myCards').innerText=c;await update(ref(db,'rooms/table1'),{winner:""});await update(ref(db,'rooms/table1/players/'+myId),{cards:c})};
+window.bet=async(a)=>{if(freeCoins<a)return alert("Coin pugena!");freeCoins-=a;document.getElementById('freeCoins').innerText=freeCoins;await saveCoins();await update(ref(db,'rooms/table1/players/'+myId),{bet:a});const s=await get(ref(db,'rooms/table1'));await update(ref(db,'rooms/table1'),{pot:(s.val()?.pot||0)+a})};
+window.fold=async()=>{await update(ref(db,'rooms/table1/players/'+myId),{cards:"FOLD",bet:0});document.getElementById('myCards').innerText="FOLD"};
+window.checkWinner=async()=>{const s=await get(ref(db,'rooms/table1'));const d=s.val()||{};let bestId="",best=-1;Object.entries(d.players||{}).forEach(([id,p])=>{let sc=scorePatti(p.cards);if(sc>best){best=sc;bestId=id}});if(!bestId||best===-1)return alert("Pahila PATTI BANNE dabau!");let pot=d.pot||0;const u=await get(ref(db,'users/'+bestId));await update(ref(db,'users/'+bestId),{freeCoins:(u.val()?.freeCoins||0)+pot});await update(ref(db,'rooms/table1'),{pot:0,winner:bestId});if(bestId===myId){freeCoins+=pot;document.getElementById('freeCoins').innerText=freeCoins}alert("🏆 WINNER: "+d.players[bestId].name+" - "+d.players[bestId].cards+" - "+namePatti(best)+" - Pot "+pot+" payo!")};
+window.showLiveRooms=async()=>{const s=await get(ref(db,'rooms/table1'));const d=s.val()||{};let h="<h3>POT: "+(d.pot||0)+" | WINNER: "+(d.players?.[d.winner]?.name||"-")+"</h3>";Object.entries(d.players||{}).forEach(([id,p])=>{h+="<div style='border:2px solid #111;padding:10px;margin:8px;background:#fff3b0'><b>"+p.name+"</b><br>🃏 "+(p.cards||"")+" - "+namePatti(scorePatti(p.cards))+"</div>"});document.getElementById('liveRooms').innerHTML=h};
+window.showLiveLudo=async()=>{const s=await get(ref(db,'rooms/ludo1'));const d=s.val()||{};let h="<h3>Palo: "+(d.players?.[d.turn]?.name||"-")+"</h3>";Object.entries(d.players||{}).forEach(([id,p])=>{h+="<div>"+p.color+" "+p.name+" - "+p.pos+"</div>"});document.getElementById('liveLudo').innerHTML=h||"Kohi chaina"};
+window.loadUsers=async()=>{const s=await get(ref(db,'users'));const u=s.val()||{};let h="";Object.entries(u).forEach(([id,x])=>{h+="<div style='border:1px solid #ddd;padding:10px;margin:6px'><b>"+x.name+"</b><br>🟢 "+(x.freeCoins??0)+" | 🟡 "+(x.goldCoins??0)+"<br><button onclick=\"addCoins('"+id+"',1000)\">+1000 Yellow</button> <button onclick=\"addFree('"+id+"',1000)\">+1000 Free</button></div>"});document.getElementById('userList').innerHTML=h||"No Users"};
+window.addCoins=async(id,a)=>{const s=await get(ref(db,'users/'+id));await update(ref(db,'users/'+id),{goldCoins:Math.max(0,(s.val().goldCoins||0)+a)});loadUsers()};
+window.addFree=async(id,a)=>{const s=await get(ref(db,'users/'+id));await update(ref(db,'users/'+id),{freeCoins:Math.max(0,(s.val().freeCoins||0)+a)});loadUsers()};
+const path=[];for(let i=0;i<6;i++)path.push([6,i]);for(let i=0;i<6;i++)path.push([5-i,6]);path.push([0,7]);path.push([0,8]);for(let i=0;i<6;i++)path.push([i,9]);for(let i=0;i<6;i++)path.push([6,10+i]);path.push([7,14]);path.push([8,14]);for(let i=0;i<6;i++)path.push([9,14-i]);for(let i=0;i<6;i++)path.push([10+i,8]);path.push([14,7]);path.push([14,6]);for(let i=0;i<6;i++)path.push([14-i,5]);for(let i=0;i<6;i++)path.push([8,4-i]);path.push([7,0]);path.push([6,0]);
 const SAFE=[0,8,13,21,26,34,39,47];
-function listenLudo(){ onValue(ref(db,'rooms/ludo1'),(s)=>{ ludoData=s.val()||{}; let players=ludoData.players||{}; let h=""; Object.entries(players).forEach(([id,p])=>{ h+="<div>"+p.color+" "+p.name+" - "+(p.pos===-1?"Start":p.pos)+" "+(ludoData.turn===id?"👉 PALO":"")+"</div>"; }); document.getElementById('ludoPlayers').innerHTML=h||"Kohi join bhayena"; let turnId=ludoData.turn||""; document.getElementById('turnName').innerText=players[turnId]?.name||"-"; if(players[myId]){ myColor=players[myId].color; document.getElementById('myColor').innerText=myColor; } drawBoard(); }) }
-window.joinLudo=async()=>{ const s=await get(ref(db,'rooms/ludo1/players')); let players=s.val()||{}; if(players[myId]) return alert("Timile join garisakeyau!"); if(Object.keys(players).length>=4) return alert("4 jana pugisakyo!"); let idx=Object.keys(players).length; let col=colors[idx]; let startPos=[0,13,26,39][idx]; await set(ref(db,'rooms/ludo1/players/'+myId),{name:myName,color:col,pos:-1,start:startPos}); if(idx===0) await update(ref(db,'rooms/ludo1'),{turn:myId}); alert("Timro colour: "+col); };
-window.rollDice=async()=>{ if(!ludoData.players?.[myId]) return alert("Pahila LUDO JOIN gara!"); if(ludoData.turn!==myId) return alert("Timro palo hoina! "+(ludoData.players[ludoData.turn]?.name||"")+" ko palo ho!"); let d=Math.floor(Math.random()*6)+1; document.getElementById('dice').innerText=["","⚀","⚁","⚂","⚃","⚄","⚅"][d]; let me=ludoData.players[myId]; let pos=me.pos; if(pos===-1){ if(d===6){ pos=me.start; document.getElementById('ludoMsg').innerText="6 aayo! Goti niskiyo!"; } else document.getElementById('ludoMsg').innerText=d+" aayo - 6 chahiyo!"; } else { pos+=d; if(pos>=me.start+52){ pos=me.start+52; document.getElementById('ludoMsg').innerText="🏆 "+myName+" JITYO! +500 Free Coin Firebase ma save!"; freeCoins+=500; document.getElementById('freeCoins').innerText=freeCoins; await saveCoins(); } else document.getElementById('ludoMsg').innerText="Timi "+d+" agadi badhyau!"; let boardPos=pos%52; let others=ludoData.players; for(let oid in others){ if(oid!==myId && others[oid].pos!==-1 && (others[oid].pos%52)===boardPos && !SAFE.includes(boardPos)){ await update(ref(db,'rooms/ludo1/players/'+oid),{pos:-1}); document.getElementById('ludoMsg').innerText+=" "+others[oid].name+" lai khaidiyau!"; } } } await update(ref(db,'rooms/ludo1/players/'+myId),{pos:pos}); let ids=Object.keys(ludoData.players); let next=ids[(ids.indexOf(myId)+1)%ids.length]; if(d!==6) await update(ref(db,'rooms/ludo1'),{turn:next}); else document.getElementById('ludoMsg').innerText+=" Feri timrai palo!"; };
-window.resetLudo=async()=>{ await set(ref(db,'rooms/ludo1'),{turn:"",players:{}}); document.getElementById('ludoMsg').innerText="Naya Ludo - Feri 4 jana join gara!"; };
-function drawBoard(){ let b=document.getElementById('board'); if(!b) return; let h=""; let players=ludoData.players||{}; for(let r=0;r<15;r++){ for(let c=0;c<15;c++){ let cls="c", txt=""; if(r<6&&c<6) cls+=" r"; if(r<6&&c>8) cls+=" g"; if(r>8&&c<6) cls+=" y"; if(r>8&&c>8) cls+=" b"; if(r>=6&&r<=8&&c>=6&&c<=8) cls+=" cen"; let idx=path.findIndex(p=>p[0]===r&&p[1]===c); Object.values(players).forEach(p=>{ if(p.pos!==-1 && (p.pos%52)===idx) txt+=p.color; }); if(r===2&&c===2) txt="🔴"; if(r===2&&c===11) txt="🟢"; if(r===11&&c===2) txt="🟡"; if(r===11&&c===11) txt="🔵"; if(r>=6&&r<=8&&c>=6&&c<=8) txt="🏆"; if(SAFE.includes(idx)) cls+=" safe"; h+="<div class=\""+cls+"\">"+txt+"</div>"; }} b.innerHTML=h; }
-if(myId){ (async()=>{ const s=await get(ref(db,'users/'+myId)); if(s.exists()){ freeCoins=s.val().freeCoins??1000; goldCoins=s.val().goldCoins??0; } showGame(); })(); }
+function listenLudo(){onValue(ref(db,'rooms/ludo1'),(s)=>{ludoData=s.val()||{};let ps=ludoData.players||{};let h="";Object.entries(ps).forEach(([id,p])=>{h+="<div>"+p.color+" "+p.name+" - "+(p.pos===-1?"🏠 Ghar ma":p.pos)+" "+(ludoData.turn===id?"👉 PALO":"")+"</div>"});document.getElementById('ludoPlayers').innerHTML=h||"Kohi chaina";document.getElementById('turnName').innerText=ps[ludoData.turn||""]?.name||"-";if(ps[myId]){myColor=ps[myId].color;document.getElementById('myColor').innerText=myColor;document.getElementById('gotiInfo').innerText=ps[myId].pos===-1?"Ghar ma - 6 chahiyo!":"Bato ma cha"}drawBoard()})}
+window.rollDice=async()=>{if(!ludoData.players?.[myId])return alert("Login gara!");if(ludoData.turn!==myId&&Object.keys(ludoData.players).length>1)return alert("Timro palo hoina!");let d=Math.floor(Math.random()*6)+1;document.getElementById('dice').innerText=["","⚀","⚁","⚂","⚃","⚄","⚅"][d];let me=ludoData.players[myId];let pos=me.pos;if(pos===-1){if(d===6){pos=me.start;document.getElementById('ludoMsg').innerText="6 aayo! Goti niskiyo!"}else document.getElementById('ludoMsg').innerText=d+" aayo - 6 chahiyo!"}else{pos+=d;if(pos>=me.start+52){document.getElementById('ludoMsg').innerText="🏆 "+myName+" JITYO! +500!";freeCoins+=500;document.getElementById('freeCoins').innerText=freeCoins;await saveCoins()}else document.getElementById('ludoMsg').innerText="Timi "+d+" agadi!";let bp=pos%52;for(let oid in ludoData.players){if(oid!==myId&&ludoData.players[oid].pos!==-1&&(ludoData.players[oid].pos%52)===bp&&!SAFE.includes(bp)){await update(ref(db,'rooms/ludo1/players/'+oid),{pos:-1});document.getElementById('ludoMsg').innerText+=" "+ludoData.players[oid].name+" khaiyo!"}}}await update(ref(db,'rooms/ludo1/players/'+myId),{pos});let ids=Object.keys(ludoData.players);if(ids.length>1){let nx=ids[(ids.indexOf(myId)+1)%ids.length];if(d!==6)await update(ref(db,'rooms/ludo1'),{turn:nx})}};
+window.resetLudo=async()=>{await set(ref(db,'rooms/ludo1'),{turn:myId,players:{}});location.reload()};
+function drawBoard(){let b=document.getElementById('board');if(!b)return;let h="";let ps=ludoData.players||{};for(let r=0;r<15;r++){for(let c=0;c<15;c++){let cls="c",txt="";if(r<6&&c<6)cls+=" r";if(r<6&&c>8)cls+=" g";if(r>8&&c<6)cls+=" y";if(r>8&&c>8)cls+=" b";if(r>=6&&r<=8&&c>=6&&c<=8)cls+=" cen";let idx=path.findIndex(p=>p[0]===r&&p[1]===c);Object.values(ps).forEach(p=>{if(p.pos!==-1&&(p.pos%52)===idx)txt+=p.color});if((r===1||r===4)&&(c===1||c===4))cls+=" homeInner";if((r===1||r===4)&&(c===10||c===13))cls+=" homeInner";if((r===10||r===13)&&(c===1||c===4))cls+=" homeInner";if((r===10||r===13)&&(c===10||c===13))cls+=" homeInner";if(r===1&&c===1||r===1&&c===4||r===4&&c===1||r===4&&c===4)txt="🔴";if(r===1&&c===10||r===1&&c===13||r===4&&c===10||r===4&&c===13)txt="🟢";if(r===10&&c===1||r===10&&c===4||r===13&&c===1||r===13&&c===4)txt="🟡";if(r===10&&c===10||r===10&&c===13||r===13&&c===10||r===13&&c===13)txt="🔵";if(idx===0)cls+=" r";if(idx===13)cls+=" g";if(idx===26)cls+=" y";if(idx===39)cls+=" b";if(SAFE.includes(idx))txt=txt||"⭐";if(r>=6&&r<=8&&c>=6&&c<=8)txt="🏆";if(r===7&&c===7)txt="⭐";h+="<div class=\""+cls+"\">"+txt+"</div>"}}b.innerHTML=h}
+if(myId){(async()=>{const s=await get(ref(db,'users/'+myId));if(s.exists()){freeCoins=s.val().freeCoins??1000;goldCoins=s.val().goldCoins??0}showGame()})()}
 </script>
 </body>
 </html>
