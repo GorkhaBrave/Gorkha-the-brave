@@ -1,71 +1,171 @@
 <!DOCTYPE html>
-<html lang="ne">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gorkha The Brave</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GORKHA - 3 Patti + Ludo</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0f172a;color:white;text-align:center}
-.top{background:#1e293b;padding:12px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:bold;color:#facc15}
-.balance{background:#facc15;color:black;padding:6px 12px;border-radius:20px;font-weight:bold}
-.card{background:#1e293b;margin:15px;padding:20px;border-radius:15px}
-input{width:100%;padding:12px;border-radius:10px;border:none;margin:10px 0;font-size:16px;text-align:center}
-button{width:100%;padding:13px;border:none;border-radius:10px;background:#facc15;font-weight:bold;font-size:17px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
-.opt{background:#334155;padding:15px;border-radius:12px;cursor:pointer}
-.opt:active{background:#facc15;color:black}
-.hidden{display:none}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0b3d2e;color:#fff;text-align:center}
+.top{background:#071f18;padding:14px;font-size:24px;font-weight:900;color:#ffd700}
+.tabs{display:flex}.tabs button{flex:1;padding:13px;background:#222;color:#fff;font-weight:900;border:none;cursor:pointer}.tabs button.active{background:#ffd700;color:#111}
+.card{background:#fff;color:#111;margin:12px;border-radius:16px;padding:14px;text-align:left}
+input,button{padding:12px;border-radius:10px;border:none;font-size:16px;width:100%;margin:6px 0}
+button{background:#ffd700;font-weight:900;cursor:pointer}button.sec{background:#eee}
+.room{display:flex;gap:6px}.room button{flex:1;background:#111;color:#ffd700}
+.players{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.p{background:#0b3d2e;color:#fff;border-radius:12px;padding:10px;min-height:100px;border:2px solid #ffd700;text-align:center}
+.c{display:inline-block;background:#fff;color:#111;border-radius:8px;padding:6px;margin:2px;min-width:36px;font-weight:900}.c.red{color:red}
+.refbox{background:#fff3b0;border:2px dashed #d4a000;padding:10px;border-radius:12px;text-align:center}
+#ludoBoard{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;max-width:360px;margin:10px auto}
+.cell{background:#fff;color:#111;border-radius:8px;height:48px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.center{text-align:center}
 </style>
 </head>
 <body>
-<div class="top"><div class="logo">🦁 GORKHA THE BRAVE</div><div class="balance">🪙 <span id="coins">1000</span></div></div>
+<div class="top">GORKHA GAME - NEPAL <div style="color:#fff;font-size:12px">3 PATTI + LUDO | COINS NEVER LOST | FIREBASE SAVED</div></div>
+<div class="tabs"><button id="tP" class="active" onclick="showTab('patti')">3 PATTI</button><button id="tL" onclick="showTab('ludo')">LUDO</button><button id="tR" onclick="showTab('ref')">REFER - EARN 50</button></div>
 
-<div id="loginBox" class="card">
-<h2>Welcome 🙏</h2>
-<p>Naam lekhera khel suru garnus</p>
-<input id="nameInput" placeholder="Tapai ko Naam">
-<button onclick="doLogin()">Login / Play ▶️</button>
+<div id="pattiTab">
+<div class="card center">
+<h2>Welcome To Gorkha</h2>
+<p>Your Unique ID: <b id="myUID">Loading...</b></p>
+<p>Your Coins: <b id="myCoins" style="color:#d00;font-size:22px">0</b> - Saved In Cloud, Never Lost</p>
+<input id="pname" placeholder="Enter Your Name">
+<input id="refInput" placeholder="Referral Code (Optional)">
+<button onclick="enterGame()">ENTER GAME - GET 100 FREE COINS</button>
+<p id="statusMsg" style="color:green;font-weight:900"></p>
 </div>
 
-<div id="gameBox" class="card hidden">
-<h2 id="welcomeText">Namaste!</h2>
-<p>Tapai ko number chhanus 👇</p>
-<div class="grid">
-<div class="opt" onclick="play(1)">1️⃣<br>Number 1</div>
-<div class="opt" onclick="play(2)">2️⃣<br>Number 2</div>
-<div class="opt" onclick="play(3)">3️⃣<br>Number 3</div>
-<div class="opt" onclick="play(4)">4️⃣<br>Number 4</div>
+<div class="card" id="lobby" style="display:none">
+<h2 class="center">Choose Table - 3 Rooms</h2>
+<p class="center">Room is only a Table. Bet is YOUR Choice. You Decide Your Bet.</p>
+<div class="room">
+<button onclick="selectRoom('ROOM 1 - TABLE 1')">ROOM 1</button>
+<button onclick="selectRoom('ROOM 2 - TABLE 2')">ROOM 2</button>
+<button onclick="selectRoom('ROOM 3 - TABLE 3')">ROOM 3</button>
 </div>
-<p id="result" style="margin-top:15px;font-weight:bold"></p>
-<button onclick="doLogout()" style="background:#ef4444;color:white;margin-top:10px">Logout</button>
+<p class="center">Selected: <b id="selectedRoom">None</b></p>
+<label>Enter Your Bet - Your Choice:</label>
+<input id="customBet" type="number" value="100" min="10" max="100000" placeholder="Enter Bet - Example 10, 100, 1000">
+<button onclick="joinRoom()">JOIN TABLE WITH MY BET</button>
+
+<div id="tableArea" style="display:none">
+<p class="center">Table: <b id="roomName"></b> | Your Bet: <b id="myBetShow"></b> | Players: <span id="pCount">0</span>/6 | POT: <b id="pot">0</b></p>
+<div class="players" id="players"></div>
+<button onclick="dealCards()">DEAL CARDS</button>
+<button onclick="placeBet()">BET / CHAL - Use My Bet Amount</button>
+<button class="sec" onclick="showCards()">SHOW - FIND WINNER</button>
+<div id="myCards" class="center"></div><div id="msg" class="center" style="color:#d00;font-weight:900"></div>
+<button class="sec" onclick="leaveRoom()">LEAVE TABLE</button>
+</div>
+</div>
 </div>
 
+<div id="ludoTab" style="display:none"><div class="card center">
+<h2>GORKHA LUDO - 4 Players</h2><p>Turn: <b id="turnName">Player 1</b> | Position: <b id="ludoScore">0</b>/36</p>
+<div id="ludoBoard"></div><div style="font-size:60px" id="diceFace">🎲</div>
+<button onclick="rollDice()">ROLL DICE</button><p id="ludoMsg">Red Starts!</p>
+<button class="sec" onclick="resetLudo()">RESTART LUDO</button>
+</div></div>
+
+<div id="refTab" style="display:none"><div class="card center">
+<h2>REFER AND EARN 50 COINS</h2>
+<div class="refbox"><p>Your Referral Link:</p><b id="refLink" style="word-break:break-all"></b><button onclick="copyRef()">COPY LINK</button></div>
+<p>Your Referral Code: <b id="refCode2"></b></p>
+<p>Total Referrals: <b id="refCount">0</b> | Total Earned: <b id="refEarned">0</b> Coins</p>
+<input id="enterRefCode" placeholder="Enter Friend Referral Code">
+<button onclick="applyReferral()">APPLY CODE - GET 50 COINS</button>
+</div></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref, set, onValue, update, remove, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+const firebaseConfig = { apiKey: "AIzaSyAWBVJ0PBQzi7qKnlp6Ra8Ad7WmQgM6s9k", authDomain: "gorkha-game.firebaseapp.com", databaseURL: "https://gorkha-game-default-rtdb.firebaseio.com", projectId: "gorkha-game", storageBucket: "gorkha-game.firebasestorage.app", messagingSenderId: "22644141358", appId: "1:22644141358:web:7662c57f1a13fb09ef1ebf", measurementId: "G-4V7DEQ02YY" };
+const app = initializeApp(firebaseConfig); const db = getDatabase(app);
+
+let uid = localStorage.getItem('gorkha_uid');
+if(!uid){ uid='GK'+Math.floor(100000+Math.random()*899999); localStorage.setItem('gorkha_uid',uid); }
+let myRefCode='GORKHA'+uid.slice(2);
+let myName="", myCoins=0, curRoom="", curBet=100, selectedRoomName="";
+document.getElementById('myUID').innerText=uid;
+document.getElementById('refCode2').innerText=myRefCode;
+document.getElementById('refLink').innerText=location.origin+location.pathname+'?ref='+myRefCode;
+const urlRef=new URLSearchParams(location.search).get('ref'); if(urlRef) document.getElementById('refInput').value=urlRef;
+
+window.showTab=(t)=>{ document.getElementById('pattiTab').style.display=t==='patti'?'block':'none'; document.getElementById('ludoTab').style.display=t==='ludo'?'block':'none'; document.getElementById('refTab').style.display=t==='ref'?'block':'none'; document.getElementById('tP').className=t==='patti'?'active':''; document.getElementById('tL').className=t==='ludo'?'active':''; document.getElementById('tR').className=t==='ref'?'active':''; };
+window.copyRef=()=>{ navigator.clipboard.writeText(document.getElementById('refLink').innerText); alert('Referral Link Copied! Share It!'); };
+
+// LOAD USER - COINS NEVER LOST
+async function loadUser(){
+  const snap=await get(ref(db,'users/'+uid));
+  if(snap.exists()){ myCoins=snap.val().coins||0; myName=snap.val().name||""; if(myName) document.getElementById('pname').value=myName; }
+  else { myCoins=100; }
+  document.getElementById('myCoins').innerText=myCoins;
+  onValue(ref(db,'users/'+uid),(s)=>{ let d=s.val(); if(!d) return; myCoins=d.coins; document.getElementById('myCoins').innerText=myCoins; document.getElementById('refCount').innerText=d.referrals||0; document.getElementById('refEarned').innerText=d.earned||0; });
+}
+loadUser();
+
+window.enterGame=async()=>{
+  myName=document.getElementById('pname').value.trim()||"Player"+uid.slice(2);
+  let refCodeInput=document.getElementById('refInput').value.trim().toUpperCase();
+  const snap=await get(ref(db,'users/'+uid));
+  if(!snap.exists()){
+    await set(ref(db,'users/'+uid),{name:myName,coins:100,refCode:myRefCode,referrals:0,earned:0,created:Date.now()});
+    document.getElementById('statusMsg').innerText="Welcome! 100 Free Coins Added And Saved In Firebase!";
+    if(refCodeInput && refCodeInput!==myRefCode) await applyReferralCode(refCodeInput);
+  } else {
+    await update(ref(db,'users/'+uid),{name:myName});
+    document.getElementById('statusMsg').innerText="Welcome Back "+myName+"! Your Coins Are Safe: "+myCoins;
+  }
+  document.getElementById('lobby').style.display='block';
+};
+
+async function applyReferralCode(code){
+  const snap=await get(ref(db,'users')); let users=snap.val()||{}; let ownerId=null;
+  Object.entries(users).forEach(([id,u])=>{ if(u.refCode===code) ownerId=id; });
+  if(!ownerId){ alert('Wrong Referral Code!'); return; }
+  if(ownerId===uid) return;
+  const mySnap=await get(ref(db,'users/'+uid+'/referredBy')); if(mySnap.exists()){ alert('You Already Used A Code!'); return; }
+  let owner=users[ownerId];
+  await update(ref(db,'users/'+ownerId),{coins:(owner.coins||0)+50, referrals:(owner.referrals||0)+1, earned:(owner.earned||0)+50});
+  await update(ref(db,'users/'+uid),{coins:myCoins+50, referredBy:ownerId});
+  alert('Success! You Got 50 Coins! Your Friend Also Got 50 Coins!');
+}
+window.applyReferral=async()=>{ let c=document.getElementById('enterRefCode').value.trim().toUpperCase(); if(!c) return alert('Enter Code First'); await applyReferralCode(c); };
+
+window.selectRoom=(name)=>{ selectedRoomName=name; document.getElementById('selectedRoom').innerText=name; };
+window.joinRoom=async()=>{
+  if(!selectedRoomName){ alert('Please Select A Room First!'); return; }
+  curBet=parseInt(document.getElementById('customBet').value)||100;
+  if(curBet<10){ alert('Minimum Bet Is 10 Coins'); return; }
+  if(myCoins<curBet){ alert('Not Enough Coins! Refer Friends To Earn 50 Coins Free!'); return; }
+  curRoom=selectedRoomName.replaceAll(' ','_').replaceAll('-','_');
+  document.getElementById('myBetShow').innerText=curBet;
+  document.getElementById('tableArea').style.display='block';
+  document.getElementById('roomName').innerText=selectedRoomName;
+  await set(ref(db,`rooms/${curRoom}/players/${uid}`),{name:myName,coins:myCoins,cards:"",bet:0,uid:uid});
+  listenRoom();
+};
+window.leaveRoom=async()=>{ if(curRoom) await remove(ref(db,`rooms/${curRoom}/players/${uid}`)); document.getElementById('tableArea').style.display='none'; };
+function listenRoom(){ onValue(ref(db,`rooms/${curRoom}`),(snap)=>{ const d=snap.val()||{}; const pl=d.players||{}; document.getElementById('pot').innerText=d.pot||0; const list=Object.entries(pl); document.getElementById('pCount').innerText=list.length; let h=""; list.forEach(([id,p])=>{ let ch=p.cards? p.cards.split(',').map(c=>`<span class="c ${c.includes('♥')||c.includes('♦')?'red':''}">${c}</span>`).join(''):"Waiting..."; if(id!==uid && !d.showdown) ch="🂠 🂠 🂠"; h+=`<div class="p"><b>${p.name}</b><br>${p.coins} Coins<br>Bet ${p.bet}<br>${ch}<br>${d.winner===id?'🏆 WINNER':''}</div>`; }); document.getElementById('players').innerHTML=h||"No Players Yet"; if(d.winner) document.getElementById('msg').innerText="Winner: "+(pl[d.winner]?.name||""); if(pl[uid]?.cards){ document.getElementById('myCards').innerHTML="Your Cards: "+pl[uid].cards.split(',').map(c=>`<span class="c ${c.includes('♥')||c.includes('♦')?'red':''}">${c}</span>`).join(' ')+" | "+evaluate(pl[uid].cards); } }); }
+function makeDeck(){ const s=['♠','♥','♦','♣'], v=['A','K','Q','J','10','9','8','7','6','5','4','3','2']; let d=[]; s.forEach(a=>v.forEach(b=>d.push(b+a))); return d.sort(()=>Math.random()-0.5); }
+window.dealCards=async()=>{ const snap=await get(ref(db,`rooms/${curRoom}/players`)); const pl=snap.val()||{}; const ids=Object.keys(pl); if(ids.length<2){alert("Need At Least 2 Players! Share Your Link!");return;} let deck=makeDeck(); let up={}; let pot=0; ids.forEach(id=>{ up[`rooms/${curRoom}/players/${id}/cards`]=deck.splice(0,3).join(','); up[`rooms/${curRoom}/players/${id}/bet`]=curBet; pot+=curBet; }); up[`rooms/${curRoom}/pot`]=pot; up[`rooms/${curRoom}/winner`]=""; up[`rooms/${curRoom}/showdown`]=false; await update(ref(db),up); };
+window.placeBet=async()=>{
+  const snap=await get(ref(db,`rooms/${curRoom}/players/${uid}`)); if(!snap.exists())return; let p=snap.val();
+  if(myCoins<curBet){alert("Not Enough Coins!");return;}
+  await update(ref(db,`rooms/${curRoom}/players/${uid}`),{bet:(p.bet||0)+curBet});
+  await update(ref(db,'users/'+uid),{coins:myCoins-curBet});
+  const ps=await get(ref(db,`rooms/${curRoom}/pot`)); await set(ref(db,`rooms/${curRoom}/pot`),(ps.val()||0)+curBet);
+};
+window.showCards=async()=>{ const snap=await get(ref(db,`rooms/${curRoom}/players`)); const pl=snap.val()||{}; let best="",bs=-1; Object.entries(pl).forEach(([id,p])=>{ if(!p.cards)return; let sc=scoreHand(p.cards); if(sc>bs){bs=sc;best=id;} }); if(best){ await update(ref(db,`rooms/${curRoom}`),{winner:best,showdown:true}); const potSnap=await get(ref(db,`rooms/${curRoom}/pot`)); let pot=potSnap.val()||0; const wSnap=await get(ref(db,'users/'+best)); let wCoins=wSnap.val()?.coins||0; await update(ref(db,'users/'+best),{coins:wCoins+pot}); alert('Winner Gets '+pot+' Coins! Saved In Firebase!'); } };
+function evaluate(s){ let sc=scoreHand(s); if(sc>=900) return "TRAIL"; if(sc>=800) return "PURE SEQUENCE"; if(sc>=700) return "SEQUENCE"; if(sc>=600) return "COLOR"; if(sc>=500) return "PAIR"; return "HIGH CARD"; }
+function scoreHand(str){ let cs=str.split(','); let vs=cs.map(c=>{let v=c.replace(/[♠♥♦♣]/g,''); return {'A':14,'K':13,'Q':12,'J':11,'10':10,'9':9,'8':8,'7':7,'6':6,'5':5,'4':4,'3':3,'2':2}[v];}).sort((a,b)=>b-a); let suits=cs.map(c=>c.slice(-1)); let col=suits[0]===suits[1]&&suits[1]===suits[2]; let trail=vs[0]===vs[1]&&vs[1]===vs[2]; let seq=(vs[0]-vs[1]===1&&vs[1]-vs[2]===1)||(vs[0]===14&&vs[1]===3&&vs[2]===2); let pair=vs[0]===vs[1]||vs[1]===vs[2]; if(trail) return 900+vs[0]; if(col&&seq) return 800+vs[0]; if(seq) return 700+vs[0]; if(col) return 600+vs[0]; if(pair) return 500+(vs[0]===vs[1]?vs[0]:vs[1]); return vs[0]; }
+</script>
 <script>
-let coins = 1000;
-function doLogin(){
-let n = document.getElementById('nameInput').value.trim();
-if(!n){ alert('Pahila Naam lekhnus'); return; }
-document.getElementById('loginBox').style.display='none';
-document.getElementById('gameBox').style.display='block';
-document.getElementById('welcomeText').innerText = 'Namaste, ' + n + ' 🙏';
-}
-function play(num){
-let win = Math.floor(Math.random()*4)+1;
-if(num===win){
-coins += 200;
-document.getElementById('result').innerText = '🎉 Jityo! Number '+win+' thiyo. +200 Coin';
-}else{
-coins -= 100;
-if(coins<0) coins=0;
-document.getElementById('result').innerText = '😢 Haryo! Number '+win+' thiyo. -100 Coin';
-}
-document.getElementById('coins').innerText = coins;
-}
-function doLogout(){
-document.getElementById('gameBox').style.display='none';
-document.getElementById('loginBox').style.display='block';
-}
+let ludoPlayers=4, ludoPos=[0,0,0,0], ludoTurn=0;
+const ludoColors=["🔴","🟢","🔵","🟡"], ludoNames=["Player 1","Player 2","Player 3","Player 4"];
+function drawLudo(){ let b=document.getElementById('ludoBoard'); b.innerHTML=""; for(let i=0;i<36;i++){ let cell=document.createElement('div'); cell.className='cell'; let pawns=""; ludoPos.forEach((p,idx)=>{ if(idx<ludoPlayers && p===i+1) pawns+=ludoColors[idx]; }); cell.innerHTML=pawns||(i+1); if(pawns) cell.style.background="#ffe680"; b.appendChild(cell);} document.getElementById('turnName').innerText=ludoNames[ludoTurn]; document.getElementById('ludoScore').innerText=ludoPos[ludoTurn]; }
+window.rollDice=()=>{ let d=Math.floor(Math.random()*6)+1; document.getElementById('diceFace').innerText=["","⚀","⚁","⚂","⚃","⚄","⚅"][d]; ludoPos[ludoTurn]+=d; if(ludoPos[ludoTurn]>36) ludoPos[ludoTurn]=36; let msg=ludoNames[ludoTurn]+" Got "+d+"! Now At "+ludoPos[ludoTurn]; if(ludoPos[ludoTurn]>=36){ msg="🏆 "+ludoNames[ludoTurn]+" WINS LUDO!"; document.getElementById('ludoMsg').innerText=msg; drawLudo(); return; } if(d!==6) ludoTurn=(ludoTurn+1)%ludoPlayers; else msg+=" - Got 6! Roll Again!"; document.getElementById('ludoMsg').innerText=msg; drawLudo(); };
+window.resetLudo=()=>{ ludoPos=[0,0,0,0]; ludoTurn=0; document.getElementById('ludoMsg').innerText="New Game! Player 1 Starts!"; drawLudo(); };
+drawLudo();
 </script>
 </body>
 </html>
